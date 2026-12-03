@@ -6,13 +6,12 @@
     <title>Unity WebGL Player | Prototip</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <script src="https://jsdelivr.net"></script>
-<script>
-  window.addEventListener('load', function() {
-    if (typeof vkBridge !== 'undefined') {
-      vkBridge.send('VKWebAppInit');
-    }
-  });
+    <script>
+  window.parent.postMessage({
+    type: 'vk-connect',
+    handler: 'VKWebAppInit',
+    params: {}
+  }, '*');
 </script>
   </head>
   <body>
